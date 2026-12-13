@@ -1,0 +1,32 @@
+SELECT * FROM sales;
+
+WITH average_sales AS (
+    SELECT AVG(amount) AS avg_amount
+    FROM sales
+)
+SELECT *
+FROM sales
+WHERE amount > (
+    SELECT avg_amount
+    FROM average_sales
+);
+
+
+WITH region_sales AS (
+    SELECT region, SUM(amount) AS total_sales
+    FROM sales
+    GROUP BY region
+),
+high_sales AS (
+    SELECT *
+    FROM region_sales
+    WHERE total_sales > 50000
+)
+SELECT *
+FROM high_sales; 
+SELECT region, AVG(amount)
+FROM sales
+GROUP BY region;
+
+
+select * from sales

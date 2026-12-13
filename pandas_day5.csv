@@ -1,0 +1,35 @@
+import pandas as pd
+
+# 1. Load the CSV file
+df = pd.read_csv("students.csv")
+
+# 2. Inspect the data
+print("First 5 rows:")
+print(df.head())
+
+print("\nData information:")
+df.info()
+
+print("\nSummary statistics:")
+print(df.describe())
+
+print("\nNumber of students in each department:")
+print(df["department"].value_counts())
+
+# 3. Filter rows and select columns
+print("\nStudents with marks above 80:")
+print(df[df["marks"] > 80])
+
+print("\nOnly name and marks columns:")
+print(df[["name", "marks"]])
+
+# 4. Handle missing marks using the average
+df["marks"] = df["marks"].fillna(df["marks"].mean())
+
+# 5. Group by department and calculate average marks
+print("\nAverage marks by department:")
+print(df.groupby("department")["marks"].mean())
+
+# 6. Export cleaned data to a new CSV file
+df.to_csv("cleaned_students.csv", index=False)
+print("\nDone! cleaned_students.csv has been created.")

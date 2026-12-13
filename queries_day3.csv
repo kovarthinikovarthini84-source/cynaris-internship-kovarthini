@@ -1,0 +1,58 @@
+CREATE TABLE sales (
+    sale_id INT,
+    region VARCHAR(50),
+    category VARCHAR(50),
+    amount DECIMAL(10,2),
+    sale_date DATE
+);
+INSERT INTO sales VALUES
+(1, 'North', 'Electronics', 50000, '2026-01-10'),
+(2, 'South', 'Clothing', 20000, '2026-01-15'),
+(3, 'North', 'Electronics', 30000, '2026-02-05'),
+(4, 'East', 'Furniture', 40000, '2026-02-12'),
+(5, 'South', 'Clothing', 25000, '2026-03-08'),
+(6, 'West', 'Electronics', 60000, '2026-03-15'),
+(7, 'North', 'Furniture', 35000, '2026-03-20'),
+(8, 'East', 'Clothing', 15000, '2026-04-10');
+
+select count(*) as total_sales from sales;
+select SUM(amount) as total_sales from sales;
+select AVG(amount) as AVG_sales from sales;
+select MAX(amount) as MAX_sales from sales;
+select MIN(amount) as MIN_sales from sales;
+
+select region, sum(amount) total_sales from sales
+GROUP by region;
+
+select region, AVG(amount) avg_sales from sales
+GROUP by region;
+
+select region, max(amount) max_sales from sales
+GROUP by region;
+
+select region, MIN(amount) min_sales from sales
+GROUP by region;
+
+SELECT region, SUM(amount) AS total_sales
+FROM sales
+GROUP BY region
+HAVING SUM(amount) > 50000;
+
+SELECT category, AVG(amount) AS average_sales
+FROM sales
+GROUP BY category;
+
+SELECT 
+    sale_id,
+    region,
+    amount,
+    SUM(amount) OVER() AS grand_total
+FROM sales;
+
+SELECT
+    strftime('%Y-%m', sale_date) AS month,
+    SUM(amount) AS monthly_sales
+FROM sales
+GROUP BY month;
+
+select * from sales;

@@ -1,0 +1,43 @@
+---DAY -1
+---SQL Fundamentals — SELECT, FROM, WHERE;
+
+CREATE table products(
+pro_id int,
+pro_name VARCHAR(50),
+pro_cost decimal (7,2)
+);
+
+INSERT into products
+VALUES (12, 'Laptop', 50000);
+INSERT INTO Products
+VALUES
+(13, 'Mobile', 67000),
+(14, 'Headphones', 80000),
+(15, 'Keyboard', 54000),
+(16, 'Mouse', 67000),
+(17, 'Iphone', 50000);
+select * from products;
+select * from products WHERE pro_name = 'Mouse';
+select * from products where pro_id = '15';
+
+----Day 1 Main Tasks 
+select * from products where pro_id = 13;
+select pro_id , pro_name from products;
+SELECT * FROM Products WHERE pro_id = 13 or pro_id = 15;
+select * from products where pro_id = 13 and pro_name = 'Mobile';
+select * from products where pro_cost > 50000;
+select * from products where pro_name  IS NULL; 
+select * from products where pro_name is not NULL;
+select * from products where pro_name like 'L%';
+select * from products where pro_id in (14, 16, 17);
+select * from products where pro_id BETWEEN 13 and 17;
+
+---- Day 1 Additional topics practised
+select pro_cost as pro_Price from products; 
+ALTER TABLE Products ADD COLUMN pro_quantity INT;
+UPDATE Products SET pro_cost = 55000 WHERE pro_id = 12; 
+ALTER TABLE Products RENAME COLUMN pro_cost TO pro_Price;
+DELETE FROM Products WHERE pro_quantity;
+drop table products;
+
+select * from products;

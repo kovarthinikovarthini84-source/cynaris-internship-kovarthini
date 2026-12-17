@@ -1,0 +1,8 @@
+Task,Method,Status
+Missing Values,isnull().sum(),Completed
+Mean Imputation,Mean,Completed
+Median Imputation,Median,Completed
+Mode Imputation,Mode,Completed
+Outlier Detection,IQR Method,Completed
+Outlier Removal,IQR Filtering,Completed
+String Standardisation,strip() and title(),Completed
